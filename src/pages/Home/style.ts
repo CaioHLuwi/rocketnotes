@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { Link } from "react-router";
 
 export const Container = styled.div`
   width: 100%;
@@ -53,7 +54,7 @@ export const Content = styled.div`
   overflow-y: auto;
 `;
 
-export const NewNote = styled.button`
+export const NewNote = styled(Link)`
   grid-area: newnote;
   background-color: orange;
 
@@ -62,7 +63,7 @@ export const NewNote = styled.button`
   display: flex;
   align-items: center;
   justify-content: center;
-  border: none;
+  color: ${({ theme }) => theme.COLORS.BACKGROUND_900};
 
   svg {
     margin-right: 8px;
