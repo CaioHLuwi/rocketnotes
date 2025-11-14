@@ -1,15 +1,16 @@
 import { Container } from "./styles";
 
 interface Props {
-  icon: React.ComponentType<{ size?: number } & React.SVGProps<SVGSVGElement>>;
+  icon?: React.ComponentType<{ size?: number } & React.SVGProps<SVGSVGElement>>;
   placeholder: string;
+  type: string;
 }
 
-export function Input({ icon: Icon, placeholder, ...rest }: Props) {
+export function Input({ icon: Icon, type, placeholder, ...rest }: Props) {
   return (
     <Container>
       {Icon && <Icon size={20} />}
-      <input placeholder={placeholder} {...rest} />
+      <input type={type} placeholder={placeholder} {...rest} />
     </Container>
   );
 }
